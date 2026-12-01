@@ -172,8 +172,10 @@ function add(obj, edit) {
 /* ---------------- Vue (pan / zoom) ---------------- */
 function applyView() {
   world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`;
-  const s = 22 * view.z;
+  let s = 22 * view.z;
+  while (s < 14) s *= 2;
   stage.style.backgroundSize = `${s}px ${s}px`;
+  stage.style.backgroundImage = view.z < 0.5 ? 'radial-gradient(#2f3d17 1.1px,transparent 1.2px)' : '';
   stage.style.backgroundPosition = `${view.x}px ${view.y}px`;
   $('#zoomPct').textContent = Math.round(view.z * 100) + '%';
   clearTimeout(applyView._t); applyView._t = setTimeout(() => LS.set('view', view), 300);
