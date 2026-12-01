@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Adlany's Board</title>
+<meta name="theme-color" content="#141518">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Adlany's Board">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Écran de connexion -->
+<div id="login" class="hidden">
+  <div class="login-card">
+    <div class="logo-big">A</div>
+    <h1>Adlany's Board</h1>
+    <p>Tableau blanc dyalek, f PC, phone w iPad.</p>
+    <button id="btnGoogle" class="btn-main"><i class="ti ti-brand-google"></i> Dkhol b Google</button>
+    <p id="loginErr" class="err"></p>
+  </div>
+</div>
+
+<!-- App -->
+<div id="app">
+  <header id="top">
+    <div class="brand"><span class="logo">A</span><span class="name">Adlany's Board</span></div>
+    <div class="top-right">
+      <span id="sync" class="sync"><span class="sync-dot"></span><span id="syncTxt">Local</span></span>
+      <button id="btnUser" class="top-btn" title="Compte"><i class="ti ti-user-circle"></i></button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <div id="world">
+      <svg id="links" class="layer-svg"></svg>
+      <div id="items"></div>
+      <svg id="overlay" class="layer-svg"></svg>
+    </div>
+    <div id="marquee" class="hidden"></div>
+  </div>
+
+  <div id="rail"></div>
+
+  <div id="fbar" class="hidden"></div>
+
+  <div id="zoom">
+    <button data-z="out" title="Dézoomer (Ctrl -)"><i class="ti ti-minus"></i></button>
+    <button data-z="pct" id="zoomPct" title="100%">100%</button>
+    <button data-z="in" title="Zoomer (Ctrl +)"><i class="ti ti-plus"></i></button>
+    <button data-z="fit" title="Tout voir (Shift 1)"><i class="ti ti-arrows-maximize"></i></button>
+  </div>
+
+  <div id="pop" class="hidden"></div>
+  <div id="menu" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+  <input type="file" id="filePick" accept="image/*" multiple class="hidden">
+  <input type="file" id="jsonPick" accept=".json,application/json" class="hidden">
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

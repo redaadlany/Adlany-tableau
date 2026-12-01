@@ -1,0 +1,8 @@
+ADLANY'S BOARD
+==============
+
+1. Double-clic 3la OUVRIR.bat bach tjerreb l-app f PC (mode local, bla synchro).
+2. Bach tkhdem f PC + phone + iPad b synchro : tbe3 les etapes li 3tak Claude f l-chat
+   (Firebase + GitHub Pages). Ma t9iss 7ta fichier b yeddik.
+
+Raccourcis : brek 3la ? f l-app bach tchouf kolchi.
