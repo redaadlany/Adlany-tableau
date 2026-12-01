@@ -142,3 +142,11 @@ button{font-family:inherit}
 
 @media (max-height:720px){#rail:not(.h){max-height:calc(100vh - 66px);overflow-y:auto;scrollbar-width:none}}
 @media (max-width:720px){#rail.h{max-width:calc(100vw - 12px);overflow-x:auto;scrollbar-width:none}#fbar{max-width:96vw;overflow-x:auto}}
+
+.or{display:flex;align-items:center;gap:10px;color:var(--txt3);font-size:12px;margin:18px 0 12px}
+.or:before,.or:after{content:'';flex:1;height:1px;background:var(--line)}
+.lform{display:flex;flex-direction:column;gap:8px}
+.lform input{background:var(--bg);border:1px solid var(--line2);border-radius:9px;color:var(--txt);font-family:var(--font);font-size:15px;padding:11px 12px;outline:none;-webkit-user-select:text;user-select:text}
+.lform input:focus{border-color:var(--acc)}
+.btn-sec{background:var(--panel2);color:var(--acc);border:1px solid var(--line2);border-radius:10px;padding:11px;font-size:14px;font-weight:600;cursor:pointer}
+.hint{font-size:11px!important;color:var(--txt3)!important;margin:12px 0 0!important;line-height:1.5}

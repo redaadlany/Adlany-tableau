@@ -856,6 +856,7 @@ function userMenu() {
     <button class="mi" data-m="load"><i class="ti ti-upload"></i>Importer sauvegarde</button>
     <button class="mi" data-m="keys"><i class="ti ti-keyboard"></i>Raccourcis<kbd>?</kbd></button>
     <button class="mi" data-m="rail"><i class="ti ti-layout-sidebar"></i>Rje3 l-barre l-blastha</button>
+    ${u ? '<button class="mi" data-m="pw"><i class="ti ti-device-mobile"></i>Mot de passe l phone/iPad</button>' : ''}
     ${u ? '<div class="msep"></div><button class="mi" data-m="out"><i class="ti ti-logout"></i>Déconnexion</button>' : ''}`, true);
   menu.onclick = e => {
     const b = e.target.closest('[data-m]'); if (!b) return; closeMenu();
@@ -866,8 +867,30 @@ function userMenu() {
       case 'keys': showKeys(); break;
       case 'rail': railPos = null; LS.set('rail', null); placeRail(); break;
       case 'out': firebase.auth().signOut().then(() => location.reload()); break;
+      case 'pw': passwordForm(); break;
     }
   };
+}
+function passwordForm() {
+  const u = currentUser; if (!u) return;
+  const has = u.providerData.some(p => p.providerId === 'password');
+  const c = centerXY();
+  openPopAt(c.x, c.y, `<div class="form"><label>${has ? 'Bdel l-mot de passe' : 'Sayeb mot de passe bach tdkhel men l-phone w l-iPad'}</label><input value="${esc(u.email || '')}" disabled><input id="fPw" type="password" placeholder="Mot de passe (6 7rouf wla kter)"><input id="fPw2" type="password" placeholder="3awed nafs l-mot de passe"><div class="row"><button class="cancel">Annuler</button><button class="ok">Enregistrer</button></div></div>`);
+  $('#fPw').focus();
+  pop.querySelector('.cancel').onclick = closePop;
+  pop.querySelector('.ok').onclick = () => {
+    const a = $('#fPw').value, b = $('#fPw2').value;
+    if (a.length < 6) { toast('Khass 6 7rouf 3la l-a9al'); return; }
+    if (a !== b) { toast('Jouj mots de passe machi b7al b7al'); return; }
+    const done = () => { closePop(); toast('Mot de passe tsejel. Daba dkhel bih f l-phone w l-iPad', 5000); };
+    const fail = e => {
+      if (e.code === 'auth/requires-recent-login') toast('Khrej (Déconnexion) w dkhel 3awtani b Google, w 3awed', 6000);
+      else toast((window.__adbAuthMsg ? window.__adbAuthMsg(e) : e.message), 6000);
+    };
+    if (has) u.updatePassword(a).then(done).catch(fail);
+    else u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, a)).then(done).catch(fail);
+  };
+  pop.querySelectorAll('input').forEach(i => i.onkeydown = e => e.stopPropagation());
 }
 function showKeys() {
   const rows = TOOLS.filter(Boolean).map(t => `<div style="display:flex;justify-content:space-between;gap:20px;padding:3px 0"><span>${t[0]}</span><kbd style="color:${ACC}">${t[1]}</kbd></div>`).join('');
@@ -1414,14 +1437,29 @@ function boot() {
           if (!store) startBoard(CloudStore(u));
         } else { currentUser = null; showLogin(); }
       });
+      const msg = e => ({
+        'auth/invalid-credential': 'Email wla mot de passe ghalat.',
+        'auth/wrong-password': 'Mot de passe ghalat.',
+        'auth/user-not-found': 'Had l-email ma 3ndoch mot de passe. Sayebo men l-PC 9bel.',
+        'auth/invalid-email': 'Email machi s7i7.',
+        'auth/too-many-requests': 'Bzaf dyal les essais. Tsenna chwiya w 3awed.',
+        'auth/network-request-failed': 'Ma kaynch internet.',
+        'auth/operation-not-allowed': 'Khass t-activer « Adresse e-mail/Mot de passe » f Firebase.',
+        'auth/popup-blocked': 'Navigateur bloka l-fenêtre dyal Google. Dkhel b email + mot de passe.',
+        'auth/operation-not-supported-in-this-environment': 'Google ma kaykhdemch hna. Dkhel b email + mot de passe.'
+      }[e.code] || e.message);
       $('#btnGoogle').onclick = () => {
         const p = new firebase.auth.GoogleAuthProvider();
         p.setCustomParameters({ prompt: 'select_account' });
-        auth.signInWithPopup(p).catch(e => {
-          if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(e.code) && e.code !== 'auth/popup-closed-by-user') auth.signInWithRedirect(p);
-          else if (e.code !== 'auth/popup-closed-by-user') showLogin(e.message);
-        });
+        auth.signInWithPopup(p).catch(e => { if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') showLogin(msg(e)); });
       };
+      $('#emailForm').onsubmit = ev => {
+        ev.preventDefault();
+        const em = $('#lEmail').value.trim(), pw = $('#lPass').value;
+        $('#loginErr').textContent = '';
+        auth.signInWithEmailAndPassword(em, pw).catch(e => showLogin(msg(e)));
+      };
+      window.__adbAuthMsg = msg;
     } catch (e) { console.error(e); toast('Firebase ma khdamch, mode local'); startBoard(LocalStore()); }
   } else {
     startBoard(LocalStore());
