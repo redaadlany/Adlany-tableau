@@ -60,25 +60,51 @@ body {
 .adb-pw{display:flex;flex-direction:column;gap:6px;padding:6px}
 .adb-pw p{font-size:12px;color:#5c5c5c;margin:2px 0}
 .adb-menu .adb-pw .adb-btn-main{text-align:center;color:#141518}
-@media (max-width:640px){.adb-sync{display:none}.adb-bar{bottom:auto;top:10px;left:auto;right:10px}.adb-menu{bottom:auto;top:42px;left:auto;right:0}}
+@media (max-width:640px){.adb-sync{display:none}.adb-bar{bottom:84px;left:auto;right:10px}.adb-menu{left:auto;right:0}}
 
 /* ---- Style Adlany's (dark + citron) ---- */
-body.adlany{background:#141518}
+body.adlany{background:#141518;color-scheme:dark}
 body.adlany .drawnix{
-  --island-bg-color:#1c1d21;--island-border-color:#2a2c31;--shadow-island:none;
+  --island-bg-color:#1c1d21;--island-border-color:#2c2e34;--shadow-island:0 6px 24px rgba(0,0,0,.35);
+  --dialog-border-color:#2c2e34;--default-border-color:#2c2e34;
   --color-on-surface:#e8e9ec;--text-primary-color:#e8e9ec;--icon-fill-color:#c6f135;
+  --color-text-primary:#e8e9ec;--color-text-secondary:#a3a5ab;--color-text-disabled:#5f6168;
   --color-primary:#c6f135;--color-primary-darker:#b3dc2a;--color-primary-darkest:#9bc21f;--color-primary-light:#2a3214;--color-primary-light-darker:#34401a;--color-primary-hover:#d4f75e;
-  --color-on-primary-container:#c6f135;--color-surface-primary-container:rgba(198,241,53,.12);--color-brand-active:#c6f135;
-  --color-surface-high:#23252a;--color-surface-mid:#1f2024;--color-surface-low:#1c1d21;--color-surface-lowest:#141518;
-  --button-hover-bg:#23252a;--button-active-bg:#2a3214;--default-border-color:#2a2c31;--dialog-border-color:#2a2c31;
-  --keybinding-color:#6d7078;--focus-highlight-color:#c6f135;
-  --color-gray-10:#1f2024;--color-gray-20:#2a2c31;--color-gray-30:#3a3c42;--color-gray-40:#6d7078;
-  font-family:Montserrat,system-ui,sans-serif;
+  --color-promo:#c6f135;--link-color:#c6f135;
+  --color-on-primary-container:#c6f135;--color-surface-primary-container:rgba(198,241,53,.14);--color-brand-active:#c6f135;--color-brand-hover:#d4f75e;
+  --color-surface-secondary-container:#23252a;
+  --color-surface-high:#2a2c31;--color-surface-mid:#23252a;--color-surface-low:#26282d;--color-surface-lowest:#141518;
+  --button-hover-bg:#2a2c31;--button-active-bg:#2a3214;--button-active-border:#c6f135;
+  --keybinding-color:#8a8c93;--focus-highlight-color:#c6f135;
+  --color-border-outline:#6d7078;--color-border-outline-variant:#3a3c42;
+  --color-disabled:#5f6168;--color-bg-disabled:#23252a;--color-icon-white:#141518;
+  --color-gray-10:#1f2024;--color-gray-20:#2a2c31;--color-gray-30:#3a3c42;--color-gray-40:#6d7078;--color-gray-50:#8a8c93;
+  --color-gray-60:#a3a5ab;--color-gray-70:#bfc1c6;--color-gray-80:#d6d7db;--color-gray-85:#e2e3e6;--color-gray-90:#e8e9ec;--color-gray-100:#f4f5f7;
+  --color-success:#7fd88a;--color-success-lighter:#1e3a22;
+  color:#e8e9ec;font-family:Montserrat,system-ui,sans-serif;
 }
 body.adlany .drawnix .tool-icon__icon svg{color:#c6f135}
-body.adlany .drawnix select,body.adlany .drawnix input{background:#1c1d21;color:#e8e9ec;border-color:#2a2c31}
+body.adlany .drawnix .tool-icon_type_radio:checked + .tool-icon__icon svg,body.adlany .drawnix .tool-icon_type_checkbox:checked + .tool-icon__icon svg{color:#c6f135}
+body.adlany .drawnix select,body.adlany .drawnix input,body.adlany .drawnix textarea{background:#141518;color:#e8e9ec;border-color:#3a3c42}
+body.adlany .drawnix select option{background:#1c1d21;color:#e8e9ec}
+body.adlany .drawnix .theme-toolbar select{background:#1c1d21;border:none}
+/* menus */
+body.adlany .drawnix .menu-item,body.adlany .drawnix [role=menuitem]{color:#e8e9ec}
+/* dialogs */
+body.adlany .drawnix .dialog,body.adlany .drawnix .Dialog,body.adlany .drawnix .Modal__content{background-color:#1c1d21;color:#e8e9ec}
+body.adlany .drawnix .clean-confirm{background:#1c1d21;color:#e8e9ec;border:1px solid #2c2e34}
+body.adlany .drawnix .clean-confirm p,body.adlany .drawnix .clean-confirm .description{color:#a3a5ab}
+body.adlany .drawnix .clean-confirm button{background:#2a2c31;color:#e8e9ec;border:1px solid #3a3c42}
+body.adlany .drawnix .clean-confirm button:last-child{background:#2a1416;color:#ff8a8a;border-color:#ff6b6b}
+body.adlany .drawnix .clean-confirm button:last-child:hover{background:#ff4d4f;color:#fff}
+body.adlany .drawnix .color-picker .color-select-item,body.adlany .drawnix .size-slider input::-webkit-slider-thumb{border-color:#3a3c42}
+body.adlany .drawnix .tutorial,body.adlany .drawnix .tutorial *{color:#8a8c93}
+body.adlany .drawnix .brand-title{color:#3a3c42}
+body.adlany .drawnix .brand-description,body.adlany .drawnix .brand-tips{color:#6d7078}
+/* canvas */
 body.adlany .board-host-svg{background-color:transparent !important}
-body.adlany .plait-board-container,body.adlany .board-wrapper{background-color:#141518 !important;background-image:radial-gradient(#33421a 1.2px,transparent 1.3px);background-size:22px 22px}
+body.adlany .plait-board-container{background-color:#141518 !important;background-image:radial-gradient(#33421a 1.2px,transparent 1.3px);background-size:22px 22px}
+body.adlany .drawnix .popup-toolbar .color-label{box-shadow:0 0 0 1px #6d7078}
 body.adlany .adb-sync,body.adlany .adb-switch,body.adlany .adb-avatar{background:#1c1d21;border-color:#2a2c31;color:#c6f135}
 body.adlany .adb-menu{background:#1c1d21;border-color:#2a2c31}
 body.adlany .adb-menu button,body.adlany .adb-menu a{color:#e8e9ec}
