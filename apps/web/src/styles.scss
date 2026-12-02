@@ -84,3 +84,11 @@ body.adlany .adb-menu{background:#1c1d21;border-color:#2a2c31}
 body.adlany .adb-menu button,body.adlany .adb-menu a{color:#e8e9ec}
 body.adlany .adb-menu button:hover,body.adlany .adb-menu a:hover{background:#23252a}
 body.adlany .adb-pw p{color:#9a9ca3}
+
+/* ---- Barre d'outils déplaçable ---- */
+.drawnix .draw-toolbar .adb-grip{display:flex;align-items:center;justify-content:center;width:18px;min-height:32px;cursor:grab;color:#b8b8b8;border-radius:6px;touch-action:none}
+.drawnix .draw-toolbar .adb-grip:hover{background:var(--color-surface-primary-container);color:var(--color-primary)}
+.drawnix .draw-toolbar .adb-grip:active{cursor:grabbing}
+.drawnix .draw-toolbar--vertical > .stack.stack_horizontal{grid-auto-flow:row;grid-template-rows:none;grid-auto-rows:min-content}
+.drawnix .draw-toolbar--vertical .adb-grip{width:auto;min-height:18px;transform:rotate(90deg)}
+body.adlany .drawnix .draw-toolbar .adb-grip{color:#6d7078}

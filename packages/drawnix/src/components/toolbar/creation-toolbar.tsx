@@ -1,3 +1,4 @@
+import * as React from 'react';
 import classNames from 'classnames';
 import { Island } from '../island';
 import Stack from '../stack';
@@ -137,7 +138,57 @@ const isFreehandPointer = (pointer?: string) => {
   return pointer === FreehandShape.feltTipPen || pointer === FreehandShape.eraser;
 };
 
+const ADB_POS_KEY = 'adb_toolbar_pos';
+type AdbPos = { x: number; y: number; v: boolean } | null;
+const adbLoadPos = (): AdbPos => {
+  try { return JSON.parse(localStorage.getItem(ADB_POS_KEY) || 'null'); } catch (e) { return null; }
+};
+const adbSavePos = (p: AdbPos) => {
+  try { localStorage.setItem(ADB_POS_KEY, JSON.stringify(p)); } catch (e) { /* ok */ }
+};
+
+const useAdbToolbarDrag = () => {
+  const [pos, setPos] = React.useState<AdbPos>(adbLoadPos);
+  const drag = React.useRef<{ dx: number; dy: number; el: HTMLElement; box: DOMRect } | null>(null);
+  const place = (el: HTMLElement, box: DOMRect, x: number, y: number, v: boolean) => {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    return { x: Math.max(4, Math.min(box.width - w - 4, x)), y: Math.max(4, Math.min(box.height - h - 4, y)), v };
+  };
+  const gripProps = {
+    onPointerDown: (e: React.PointerEvent<HTMLDivElement>) => {
+      e.stopPropagation(); e.preventDefault();
+      const el = (e.currentTarget as HTMLElement).closest('.draw-toolbar') as HTMLElement;
+      const parent = (el.offsetParent as HTMLElement) || document.body;
+      const box = parent.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      drag.current = { dx: e.clientX - r.left, dy: e.clientY - r.top, el, box };
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    },
+    onPointerMove: (e: React.PointerEvent<HTMLDivElement>) => {
+      const d = drag.current; if (!d) return;
+      setPos((cur) => place(d.el, d.box, e.clientX - d.box.left - d.dx, e.clientY - d.box.top - d.dy, cur ? cur.v : false));
+    },
+    onPointerUp: () => {
+      if (!drag.current) return; drag.current = null;
+      setPos((cur) => { adbSavePos(cur); return cur; });
+    },
+    onDoubleClick: (e: React.MouseEvent<HTMLDivElement>) => {
+      e.stopPropagation();
+      const el = (e.currentTarget as HTMLElement).closest('.draw-toolbar') as HTMLElement;
+      const parent = (el.offsetParent as HTMLElement) || document.body;
+      const box = parent.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      const next = { x: r.left - box.left, y: r.top - box.top, v: !(pos && pos.v) };
+      setPos(next); adbSavePos(next);
+      requestAnimationFrame(() => setPos((cur) => { const p = cur ? place(el, box, cur.x, cur.y, cur.v) : cur; adbSavePos(p); return p; }));
+    },
+  };
+  const style: React.CSSProperties | undefined = pos ? { left: pos.x, top: pos.y, transform: 'none' } : undefined;
+  return { pos, style, gripProps };
+};
+
 export const CreationToolbar = () => {
+  const adbDrag = useAdbToolbarDrag();
   const board = useBoard();
   const { appState, setAppState } = useDrawnix();
   const toolState = appState.toolState;
@@ -229,8 +280,15 @@ export const CreationToolbar = () => {
   };
 
   return (
-    <Island padding={1} className={classNames('draw-toolbar', ATTACHED_ELEMENT_CLASS_NAME)}>
+    <Island
+      padding={1}
+      className={classNames('draw-toolbar', ATTACHED_ELEMENT_CLASS_NAME, { 'draw-toolbar--vertical': adbDrag.pos && adbDrag.pos.v })}
+      style={adbDrag.style}
+    >
       <Stack.Row gap={1}>
+        <div className="adb-grip" title="Jerr bach t7errek · double-clic bach tdorha" {...adbDrag.gripProps}>
+          <svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="1.5" /><circle cx="9" cy="3" r="1.5" /><circle cx="3" cy="9" r="1.5" /><circle cx="9" cy="9" r="1.5" /><circle cx="3" cy="15" r="1.5" /><circle cx="9" cy="15" r="1.5" /></g></svg>
+        </div>
         {BUTTONS.map((button, index) => {
           if (appState.isMobile && button.pointer === PlaitPointerType.hand) {
             return null;
