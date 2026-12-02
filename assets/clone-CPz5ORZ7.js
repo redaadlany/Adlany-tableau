@@ -1,0 +1,1 @@
+import{S as e}from"./graphlib-BTqIa8dW.js";var t=4;function n(n){return e(n,t)}export{n as t};
