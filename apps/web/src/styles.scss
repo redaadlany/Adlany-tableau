@@ -1,0 +1,85 @@
+/* You can add global styles to this file, and also import other style files */
+body {
+    margin: 0;
+    padding: 0;
+}
+html,
+body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+#root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+.drawnix-console {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    height: 200px;
+    width: 100px;
+    overflow: auto;
+    background-color: black;
+    color: white;
+    padding: 8px;
+    opacity: 0.5;
+}
+/* ================= Adlany's Board : login, barre compte, style Adlany's ================= */
+.adb-splash,.adb-login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#141518;background-image:radial-gradient(#3a4a1c 1.2px,transparent 1.3px);background-size:22px 22px;font-family:Montserrat,system-ui,sans-serif;color:#e8e9ec;z-index:1000}
+.adb-card{background:#1c1d21;border:1px solid #2a2c31;border-radius:16px;padding:30px 32px;text-align:center;width:min(360px,90vw)}
+.adb-card h1{font-size:22px;font-weight:600;margin:14px 0 6px}
+.adb-card>p{color:#9a9ca3;font-size:14px;margin:0 0 20px}
+.adb-logo-big{width:56px;height:56px;border-radius:14px;background:#c6f135;color:#141518;font-weight:600;font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto;font-family:Montserrat,sans-serif}
+.adb-btn-main{background:#c6f135;color:#141518;border:none;border-radius:10px;padding:11px 20px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.adb-btn-sec{background:#23252a;color:#c6f135;border:1px solid #3a3c42;border-radius:10px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.adb-or{display:flex;align-items:center;gap:10px;color:#6d7078;font-size:12px;margin:18px 0 12px}
+.adb-or:before,.adb-or:after{content:'';flex:1;height:1px;background:#2a2c31}
+.adb-form{display:flex;flex-direction:column;gap:8px}
+.adb-form input,.adb-pw input{background:#141518;border:1px solid #3a3c42;border-radius:9px;color:#e8e9ec;font-family:inherit;font-size:15px;padding:11px 12px;outline:none}
+.adb-form input:focus,.adb-pw input:focus{border-color:#c6f135}
+.adb-hint{font-size:11px;color:#6d7078;margin:12px 0 0;line-height:1.5}
+.adb-err{color:#ff8a8a;font-size:12px;margin-top:12px}
+.adb-link{background:none;border:none;color:#6d7078;font-size:12px;margin-top:12px;cursor:pointer;text-decoration:underline;font-family:inherit}
+
+.adb-bar{position:fixed;top:12px;right:12px;z-index:50;display:flex;align-items:center;gap:6px;font-family:Montserrat,system-ui,sans-serif;font-size:12px}
+.adb-sync{display:flex;align-items:center;gap:6px;color:#7a7a7a;background:rgba(255,255,255,.85);border:1px solid #eeeeee;border-radius:8px;padding:6px 9px}
+.adb-sync i{width:7px;height:7px;border-radius:50%;background:#aaa;display:block}
+.adb-sync-ok i{background:#2fb344}.adb-sync-busy i{background:#ffb347}.adb-sync-off i,.adb-sync-err i{background:#ff6b6b}
+.adb-switch{display:flex;align-items:center;gap:7px;border:1px solid #eeeeee;background:#fff;color:#3d3d3d;border-radius:8px;padding:4px 10px 4px 4px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600}
+.adb-switch-dot{width:22px;height:22px;border-radius:6px;background:#141518;color:#c6f135;display:flex;align-items:center;justify-content:center;font-size:12px}
+.adb-switch.on .adb-switch-dot{background:#c6f135;color:#141518}
+.adb-avatar{width:32px;height:32px;border-radius:50%;border:1px solid #eeeeee;background:#fff;padding:0;overflow:hidden;cursor:pointer;font-weight:600;color:#3d3d3d}
+.adb-avatar img{width:100%;height:100%;object-fit:cover}
+.adb-menu{position:absolute;top:40px;right:0;background:#fff;border:1px solid #eeeeee;border-radius:12px;box-shadow:0 0 16px #00000014;padding:6px;min-width:230px;display:flex;flex-direction:column}
+.adb-menu-head{font-size:11px;color:#999;padding:6px 10px}
+.adb-menu button,.adb-menu a{text-align:left;background:none;border:none;padding:9px 10px;border-radius:7px;cursor:pointer;color:#3d3d3d;font-size:13px;font-family:inherit;text-decoration:none}
+.adb-menu button:hover,.adb-menu a:hover{background:#f5f5f5}
+.adb-pw{display:flex;flex-direction:column;gap:6px;padding:6px}
+.adb-pw p{font-size:12px;color:#5c5c5c;margin:2px 0}
+.adb-menu .adb-pw .adb-btn-main{text-align:center;color:#141518}
+@media (max-width:640px){.adb-sync{display:none}.adb-bar{top:auto;bottom:70px;right:10px}}
+
+/* ---- Style Adlany's (dark + citron) ---- */
+body.adlany{background:#141518}
+body.adlany .drawnix{
+  --island-bg-color:#1c1d21;--island-border-color:#2a2c31;--shadow-island:none;
+  --color-on-surface:#e8e9ec;--text-primary-color:#e8e9ec;--icon-fill-color:#c6f135;
+  --color-primary:#c6f135;--color-primary-darker:#b3dc2a;--color-primary-darkest:#9bc21f;--color-primary-light:#2a3214;--color-primary-light-darker:#34401a;--color-primary-hover:#d4f75e;
+  --color-on-primary-container:#c6f135;--color-surface-primary-container:rgba(198,241,53,.12);--color-brand-active:#c6f135;
+  --color-surface-high:#23252a;--color-surface-mid:#1f2024;--color-surface-low:#1c1d21;--color-surface-lowest:#141518;
+  --button-hover-bg:#23252a;--button-active-bg:#2a3214;--default-border-color:#2a2c31;--dialog-border-color:#2a2c31;
+  --keybinding-color:#6d7078;--focus-highlight-color:#c6f135;
+  --color-gray-10:#1f2024;--color-gray-20:#2a2c31;--color-gray-30:#3a3c42;--color-gray-40:#6d7078;
+  font-family:Montserrat,system-ui,sans-serif;
+}
+body.adlany .drawnix .tool-icon__icon svg{color:#c6f135}
+body.adlany .drawnix select,body.adlany .drawnix input{background:#1c1d21;color:#e8e9ec;border-color:#2a2c31}
+body.adlany .plait-board-container,body.adlany .board-wrapper{background-color:#141518 !important;background-image:radial-gradient(#33421a 1.2px,transparent 1.3px);background-size:22px 22px}
+body.adlany .adb-sync,body.adlany .adb-switch,body.adlany .adb-avatar{background:#1c1d21;border-color:#2a2c31;color:#c6f135}
+body.adlany .adb-menu{background:#1c1d21;border-color:#2a2c31}
+body.adlany .adb-menu button,body.adlany .adb-menu a{color:#e8e9ec}
+body.adlany .adb-menu button:hover,body.adlany .adb-menu a:hover{background:#23252a}
+body.adlany .adb-pw p{color:#9a9ca3}
